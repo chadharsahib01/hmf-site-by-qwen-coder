@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Process.css — horizontal timeline w/ scroll-driven gold progress line.
+   Collapses to a vertical timeline on mobile.
+   ========================================================================== */
+
+.process {
+  background: var(--bg-alt);
+}
+
+.process__track {
+  position: relative;
+  padding-top: 1rem;
+}
+
+/* ---------- Horizontal rail (desktop) ---------- */
+.process__rail {
+  position: absolute;
+  top: calc(1rem + 27px); /* aligns with node centres */
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: var(--border);
+}
+
+.process__rail-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gold), #e8d5a3);
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 14px rgba(201, 169, 97, 0.5);
+}
+
+/* ---------- Steps ---------- */
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.4rem;
+  position: relative;
+}
+
+.process__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: 0.4rem;
+}
+
+/* Icon node sitting on the rail */
+.process__node {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--deep-black);
+  color: var(--gold);
+  border: 1px solid rgba(201, 169, 97, 0.45);
+  margin-bottom: 1.2rem;
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+[data-theme="dark"] .process__node {
+  background: var(--surface);
+}
+
+.process__step:hover .process__node {
+  transform: translateY(-6px) scale(1.06);
+  background: var(--gold);
+  color: var(--deep-black);
+  box-shadow: 0 14px 30px rgba(201, 169, 97, 0.4);
+}
+
+.process__index {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  color: var(--warm-grey);
+  margin-bottom: 0.3rem;
+}
+
+.process__title {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.process__desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 220px;
+}
+
+/* ---------- Tablet: 3 + 2 wrap, hide the straight rail ---------- */
+@media (max-width: 1024px) {
+  .process__rail {
+    display: none;
+  }
+  .process__steps {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    row-gap: 2.6rem;
+  }
+}
+
+/* ---------- Mobile: vertical timeline ---------- */
+@media (max-width: 640px) {
+  .process__steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .process__step {
+    position: relative;
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.2rem;
+    padding: 0 0 2.4rem 0;
+  }
+
+  /* Vertical connector line */
+  .process__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 60px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(var(--gold), rgba(201, 169, 97, 0.15));
+  }
+
+  .process__node {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .process__desc {
+    max-width: none;
+  }
+}

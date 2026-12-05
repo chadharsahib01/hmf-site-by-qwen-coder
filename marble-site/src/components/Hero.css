@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Hero.css — full-screen cinematic hero styles
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh; /* accurate mobile viewport height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--deep-black);
+}
+
+/* ---------- Media layer (video + fallback + overlays) ---------- */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__video,
+.hero__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fallback sits *behind* the video; if video plays it covers the image */
+.hero__fallback {
+  z-index: -1;
+  opacity: 0.9;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  /* 45% dark cinematic wash, slightly heavier at edges */
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 13, 0.62) 0%,
+    rgba(13, 13, 13, 0.42) 45%,
+    rgba(13, 13, 13, 0.72) 100%
+  );
+}
+
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ---------- Content ---------- */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: var(--nav-height);
+  color: var(--marble-white);
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201, 169, 97, 0.4);
+  border-radius: 100px;
+  padding: 0.55rem 1.4rem;
+  backdrop-filter: blur(4px);
+  background: rgba(13, 13, 13, 0.25);
+}
+
+.hero__title {
+  margin: 1.6rem auto 1.2rem;
+  max-width: 900px;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--marble-white);
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero__word {
+  display: inline-block;
+}
+
+.hero__subtitle {
+  display: block;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(245, 245, 240, 0.85);
+  margin-bottom: 2.6rem;
+}
+
+.hero__ctas {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Scroll indicator ---------- */
+.hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(245, 245, 240, 0.7);
+}
+
+.hero__scroll:hover {
+  color: var(--gold);
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 54px;
+  background: rgba(245, 245, 240, 0.25);
+  overflow: hidden;
+}
+
+/* Dot travels down the line in a loop */
+.hero__scroll-dot {
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 1px;
+  height: 30%;
+  background: var(--gold);
+  animation: scrollDrop 1.8s var(--ease-out) infinite;
+}
+
+@keyframes scrollDrop {
+  0% {
+    top: -30%;
+  }
+  60%,
+  100% {
+    top: 100%;
+  }
+}
+
+.hero__scroll-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* ---------- Mobile tweaks ---------- */
+@media (max-width: 640px) {
+  .hero__ctas .btn {
+    width: min(320px, 86vw);
+  }
+  .hero__scroll {
+    bottom: 1.2rem;
+  }
+}
